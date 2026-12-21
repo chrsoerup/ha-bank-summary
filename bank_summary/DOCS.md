@@ -55,8 +55,8 @@ Home Assistant dashboard, and archives a per-month Markdown report.
 The authorisation flow needs a browser and MitID, so it can't run inside the add-on:
 
 1. Add the automation below (adjust the webhook id to match your `redirect_url`).
-2. On a device on your tailnet, open the URL printed by the add-on's `/connect` step (see
-   below) — this is a manual, one-off action; there's no button for it yet in the Ingress UI.
+2. On a device on your tailnet, open the add-on's web UI (Ingress) and click **Connect /
+   re-authorise bank account**. This opens the bank's login page in a new tab.
 3. Complete the bank's MitID login. The bank redirects to your webhook with `?code=...&state=...`.
 4. The automation below forwards those to the add-on's `/callback` endpoint, which exchanges the
    code for a session and stores your linked account(s).
